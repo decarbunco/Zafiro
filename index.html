@@ -13,9 +13,9 @@
       --card-bg: #ffffff;
       --ink: #1f2421;
       --muted: #5c635e;
-      --accent: #8b2635;      /* Rojo carmesí navideño sobrio */
+      --accent: #8b2635;
       --accent-dark: #6b1b27;
-      --pine: #244033;        /* Verde pino galería */
+      --pine: #244033;
       --gold: #b8924a;
       --border: #e6e0d6;
       --whatsapp: #1f8f4c;
@@ -77,6 +77,97 @@
       margin: 0 auto;
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    /* Texto curatorial desplegable */
+    .story-toggle-wrap {
+      margin-top: 1.2rem;
+    }
+
+    .btn-story {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--card-bg);
+      color: var(--pine);
+      border: 1px solid var(--gold);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(31, 36, 33, 0.04);
+    }
+
+    .btn-story:hover {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+    }
+
+    .btn-story svg {
+      transition: transform 0.25s ease;
+    }
+
+    .btn-story[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .curatorial-box {
+      max-width: 720px;
+      margin: 1.25rem auto 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem 1.65rem;
+      text-align: left;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .curatorial-box.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .curatorial-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .curatorial-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 0.9rem;
+    }
+
+    .curatorial-box p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .curatorial-sign {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      text-align: right;
     }
 
     /* Barra de búsqueda y filtros */
@@ -448,6 +539,29 @@
       Serie de 16 acuarelas originales sobre papel de algodón (10×15 cm, enmarcadas).
       Selecciona la pieza que viste en sala para reservarla o consultar directamente con la artista.
     </p>
+
+    <div class="story-toggle-wrap">
+      <button class="btn-story" id="storyToggleBtn" aria-expanded="false" aria-controls="curatorialBox">
+        <span>Sobre la colección</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="curatorial-box" id="curatorialBox">
+      <span class="curatorial-label">Texto curatorial · Serie 1/16 a 16/16</span>
+      <p>
+        Hay noches de diciembre en que el aire se vuelve un susurro de luces y el mundo entero parece contener la respiración, esperando un milagro pequeño. De esa espera nacen estas acuarelas.
+      </p>
+      <p>
+        Aquí habita Papá Noel, guardián de la generosidad. Una galleta de jengibre, frágil y valiente, camina sobre el azúcar de los sueños; un reno surca el cielo con alegría recordando el camino entre las estrellas; un duende vigila los secretos del bosque, y un cascanueces, centinela de madera y fantasía, custodia el umbral de los cuentos. Junto a ellos, un pequeño bestiario de ternura se reúne a celebrar: un gato que ronronea secretos, un perro de mirada fiel, una nutria juguetona entre destellos, un pato festivo, un conejo de pasos suaves y un caballo que halla calma en la compañía. Un perezoso, viajero de tierras lejanas, abraza la noche con la serenidad de quien sabe esperar, mientras las tortugas, con su paso lento y sabio, recuerdan que la magia también llega sin prisa. Alrededor de todos ellos, guirnaldas de luz tiemblan como luciérnagas domesticadas, y los regalos, envueltos en silencio y cintas, guardan aquello que solo el corazón sabe nombrar.
+      </p>
+      <p>
+        <em>Sueños de Navidad</em> no retrata una fecha, sino un estado del alma: ese instante en que volvemos a ser niños, creemos de nuevo y nos permitimos soñar despiertos. Una invitación a detenerse, mirar de cerca y dejarse envolver por la ternura de diciembre.
+      </p>
+      <div class="curatorial-sign">— Zafiro, 2026</div>
+    </div>
   </header>
 
   <div class="controls">
@@ -494,6 +608,15 @@
     let configData = {};
     let obrasData = [];
     let currentFilter = 'todos';
+
+    // Desplegable del texto curatorial
+    const storyBtn = document.getElementById('storyToggleBtn');
+    const curatorialBox = document.getElementById('curatorialBox');
+    storyBtn.addEventListener('click', () => {
+      const isOpen = curatorialBox.classList.toggle('open');
+      storyBtn.setAttribute('aria-expanded', isOpen);
+      storyBtn.querySelector('span').textContent = isOpen ? 'Ocultar historia' : 'Sobre la colección';
+    });
 
     async function cargarCatalogo() {
       try {
