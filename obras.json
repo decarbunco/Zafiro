@@ -1,1 +1,143 @@
-
+{
+  "config": {
+    "artista": "Zafiro",
+    "coleccion": "Sueños de Navidad",
+    "total_obras": 16,
+    "anio": "2026",
+    "tecnica": "Acuarela",
+    "soporte": "Papel de Algodón",
+    "dimensiones": "10x15 cm (Enmarcada)",
+    "whatsapp": "593999999999",
+    "nota_entrega": "Las obras permanecen en exhibición durante la muestra navideña y se entregan al cierre de la exposición."
+  },
+  "obras": [
+    {
+      "numero": 1,
+      "titulo": "Papá Noel",
+      "imagen": "img/01.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 2,
+      "titulo": "Obra #2 (En proceso)",
+      "imagen": "img/02.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 3,
+      "titulo": "Obra #3 (En proceso)",
+      "imagen": "img/03.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 4,
+      "titulo": "Obra #4 (En proceso)",
+      "imagen": "img/04.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 5,
+      "titulo": "Obra #5 (En proceso)",
+      "imagen": "img/05.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 6,
+      "titulo": "Obra #6 (En proceso)",
+      "imagen": "img/06.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 7,
+      "titulo": "Obra #7 (En proceso)",
+      "imagen": "img/07.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 8,
+      "titulo": "Obra #8 (En proceso)",
+      "imagen": "img/08.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 9,
+      "titulo": "Obra #9 (En proceso)",
+      "imagen": "img/09.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 10,
+      "titulo": "Obra #10 (En proceso)",
+      "imagen": "img/10.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 11,
+      "titulo": "Obra #11 (En proceso)",
+      "imagen": "img/11.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 12,
+      "titulo": "Obra #12 (En proceso)",
+      "imagen": "img/12.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 13,
+      "titulo": "Obra #13 (En proceso)",
+      "imagen": "img/13.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 14,
+      "titulo": "Obra #14 (En proceso)",
+      "imagen": "img/14.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 15,
+      "titulo": "Obra #15 (En proceso)",
+      "imagen": "img/15.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    },
+    {
+      "numero": 16,
+      "titulo": "Obra #16 (En proceso)",
+      "imagen": "img/16.jpg",
+      "precio": "",
+      "estado": "disponible",
+      "descripcion": "Acuarela original de la serie Sueños de Navidad, enmarcada y lista para colgar."
+    }
+  ]
+}
