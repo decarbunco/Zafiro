@@ -1,1 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sueños de Navidad — Zafiro | Catálogo de Exposición</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #faf8f5;
+      --card-bg: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c635e;
+      --accent: #8b2635;      /* Rojo carmesí navideño sobrio */
+      --accent-dark: #6b1b27;
+      --pine: #244033;        /* Verde pino galería */
+      --gold: #b8924a;
+      --border: #e6e0d6;
+      --whatsapp: #1f8f4c;
+      --whatsapp-hover: #18753d;
+      --shadow: 0 10px 28px rgba(31, 36, 33, 0.06);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Encabezado estilo sala de museo */
+    header {
+      background: linear-gradient(180deg, #f3efe8 0%, var(--bg-paper) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.25rem 2rem;
+      text-align: center;
+    }
+
+    .exhibition-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .artist-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--pine);
+      margin-bottom: 1rem;
+    }
+
+    .header-meta {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Barra de búsqueda y filtros */
+    .controls {
+      max-width: 1120px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card-bg);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--muted);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+    }
+
+    /* Cuadrícula de obras */
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(31, 36, 33, 0.1);
+    }
+
+    .art-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #efeae1;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .art-frame img {
+      transform: scale(1.03);
+    }
+
+    .placeholder-art {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+    }
+
+    .placeholder-art span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--pine);
+      margin-bottom: 0.25rem;
+    }
+
+    .badge-number {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .badge-status {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .status-disponible {
+      background: #e7f4ec;
+      color: #196b3a;
+      border: 1px solid #c3e6d1;
+    }
+
+    .status-reservado {
+      background: #fdf3e1;
+      color: #946200;
+      border: 1px solid #f5dfa8;
+    }
+
+    .status-vendido {
+      background: #fbeaea;
+      color: #8b2635;
+      border: 1px solid #f0c6cc;
+    }
+
+    /* Ficha técnica tipo membrete de museo */
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .art-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .plaque-specs {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-left: 2px solid var(--gold);
+      padding-left: 0.65rem;
+      margin-bottom: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .price-tag {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.62rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+
+    .btn-details {
+      background: #f3efe8;
+      color: var(--ink);
+      flex: 0 0 auto;
+    }
+
+    .btn-details:hover {
+      background: #e7e0d4;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-disabled {
+      background: #d8d4cd;
+      color: #6b6862;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Modal de detalle y membrete completo */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 22, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      max-width: 780px;
+      width: 100%;
+      max-height: 92vh;
+      border-radius: 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 680px) {
+      .modal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.92);
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .modal-img-wrap {
+      background: #efeae1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+
+    .modal-info {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .museum-plaque {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin: 1rem 0;
+    }
+
+    .museum-plaque p {
+      margin-bottom: 0.25rem;
+    }
+
+    .museum-plaque strong {
+      color: var(--ink);
+    }
+
+    .delivery-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f4f1ea;
+      padding: 0.65rem 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="exhibition-badge">Exposición Navideña 2026</span>
+    <h1 id="header-coleccion">Sueños de Navidad</h1>
+    <p class="artist-line">Obras originales por <span id="header-artista">Zafiro</span></p>
+    <p class="header-meta">
+      Serie de 16 acuarelas originales sobre papel de algodón (10×15 cm, enmarcadas).
+      Selecciona la pieza que viste en sala para reservarla o consultar directamente con la artista.
+    </p>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar por título o número (ej: Papá Noel, 1/16)..." />
+    </div>
+    <div class="filter-pills">
+      <button class="pill active" data-filter="todos">Todas (16)</button>
+      <button class="pill" data-filter="disponible">Disponibles</button>
+      <button class="pill" data-filter="reservado">Reservadas / Vendidas</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="grid" id="galleryGrid"></div>
+  </main>
+
+  <footer>
+    <p><strong>Colección Sueños de Navidad</strong> · Artista: Zafiro · 2026</p>
+    <p style="margin-top: 0.35rem;">Acuarela sobre papel de algodón · Formato 10×15 cm</p>
+  </footer>
+
+  <!-- Modal de Ficha Museográfica -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+      <div class="modal-img-wrap" id="modalImgWrap"></div>
+      <div class="modal-info">
+        <div>
+          <span class="exhibition-badge" id="modalCollectionBadge">Colección: Sueños de Navidad 1/16</span>
+          <h2 class="art-title" id="modalTitle" style="font-size: 1.75rem;">Papá Noel</h2>
+          <p id="modalDesc" style="font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem;"></p>
+
+          <div class="museum-plaque" id="modalPlaque"></div>
+          <div class="delivery-note" id="modalDeliveryNote"></div>
+        </div>
+
+        <div id="modalAction"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let configData = {};
+    let obrasData = [];
+    let currentFilter = 'todos';
+
+    async function cargarCatalogo() {
+      try {
+        const res = await fetch('obras.json?v=' + Date.now());
+        const data = await res.json();
+        configData = data.config;
+        obrasData = data.obras;
+
+        document.getElementById('header-coleccion').textContent = configData.coleccion;
+        document.getElementById('header-artista').textContent = configData.artista;
+        renderGaleria();
+      } catch (err) {
+        document.getElementById('galleryGrid').innerHTML =
+          '<p style="grid-column:1/-1;text-align:center;color:#8b2635;">No se pudo cargar obras.json. Asegúrate de abrir la página desde GitHub Pages o un servidor local.</p>';
+      }
+    }
+
+    function crearEnlaceWhatsApp(obra) {
+      const num = configData.whatsapp.replace(/\D/g, '');
+      const codigo = `${obra.numero}/${configData.total_obras}`;
+      const texto = `Hola ${configData.artista}, vi en la exposición del museo la obra *"${obra.titulo}"* (Colección: ${configData.coleccion} ${codigo}) y me gustaría consultar para adquirirla.`;
+      return `https://wa.me/${num}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function textoEstado(estado) {
+      if (estado === 'reservado') return 'Reservada';
+      if (estado === 'vendido') return 'Adquirida';
+      return 'Disponible';
+    }
+
+    function renderGaleria() {
+      const grid = document.getElementById('galleryGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const filtradas = obrasData.filter(obra => {
+        const codigo = `${obra.numero}/${configData.total_obras}`;
+        const coincideTexto =
+          obra.titulo.toLowerCase().includes(query) ||
+          codigo.includes(query) ||
+          String(obra.numero) === query;
+
+        if (!coincideTexto) return false;
+        if (currentFilter === 'disponible') return obra.estado === 'disponible';
+        if (currentFilter === 'reservado') return obra.estado === 'reservado' || obra.estado === 'vendido';
+        return true;
+      });
+
+      if (filtradas.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;">No se encontraron obras con ese filtro.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtradas.map(obra => {
+        const codigo = `${obra.numero}/${configData.total_obras}`;
+        const disponible = obra.estado === 'disponible';
+        const precioTexto = obra.precio ? obra.precio : 'Consultar valor';
+
+        return `
+          <article class="card">
+            <div class="art-frame" onclick="abrirModal(${obra.numero})">
+              <span class="badge-number">${codigo}</span>
+              <span class="badge-status status-${obra.estado}">${textoEstado(obra.estado)}</span>
+              <img src="${obra.imagen}" alt="${obra.titulo}" loading="lazy"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="placeholder-art" style="display:none;">
+                <span>Obra ${codigo}</span>
+                <small>Fotografía próximamente</small>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h2 class="art-title">${obra.titulo}</h2>
+              <div class="plaque-specs">
+                Colección: ${configData.coleccion} ${codigo}<br>
+                Técnica: ${configData.tecnica} · ${configData.soporte}<br>
+                Dimensiones: ${configData.dimensiones}
+              </div>
+
+              <div class="card-footer">
+                <div class="price-tag">${disponible ? precioTexto : 'Pieza ' + textoEstado(obra.estado).toLowerCase()}</div>
+                <div class="btn-row">
+                  <button class="btn btn-details" onclick="abrirModal(${obra.numero})">Ficha</button>
+                  ${
+                    disponible
+                      ? `<a class="btn btn-wa" href="${crearEnlaceWhatsApp(obra)}" target="_blank" rel="noopener">Consultar obra</a>`
+                      : `<span class="btn btn-disabled">${textoEstado(obra.estado)}</span>`
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function abrirModal(numero) {
+      const obra = obrasData.find(o => o.numero === numero);
+      if (!obra) return;
+
+      const codigo = `${obra.numero}/${configData.total_obras}`;
+      const disponible = obra.estado === 'disponible';
+
+      document.getElementById('modalCollectionBadge').textContent = `Colección: ${configData.coleccion} ${codigo}`;
+      document.getElementById('modalTitle').textContent = obra.titulo;
+      document.getElementById('modalDesc').textContent = obra.descripcion || '';
+
+      document.getElementById('modalImgWrap').innerHTML = `
+        <img src="${obra.imagen}" alt="${obra.titulo}"
+             onerror="this.outerHTML='<div class=\\'placeholder-art\\'><span>Obra ${codigo}</span><small>Fotografía próximamente</small></div>'" />
+      `;
+
+      document.getElementById('modalPlaque').innerHTML = `
+        <p><strong>TÍTULO:</strong> ${obra.titulo}</p>
+        <p><strong>Colección:</strong> ${configData.coleccion} ${codigo}</p>
+        <p><strong>Artista:</strong> ${configData.artista}</p>
+        <p><strong>Dimensiones:</strong> ${configData.dimensiones}</p>
+        <p><strong>Fecha de Producción:</strong> ${configData.anio}</p>
+        <p><strong>Técnica:</strong> ${configData.tecnica}</p>
+        <p><strong>Soporte:</strong> ${configData.soporte}</p>
+        ${obra.precio ? `<p style="margin-top:0.4rem;color:var(--pine);"><strong>Valor:</strong> ${obra.precio}</p>` : ''}
+      `;
+
+      document.getElementById('modalDeliveryNote').textContent = configData.nota_entrega;
+
+      document.getElementById('modalAction').innerHTML = disponible
+        ? `<a class="btn btn-wa" style="width:100%;padding:0.85rem;" href="${crearEnlaceWhatsApp(obra)}" target="_blank" rel="noopener">
+             Escribir a ${configData.artista} por WhatsApp
+           </a>`
+        : `<button class="btn btn-disabled" style="width:100%;padding:0.85rem;">Obra ${textoEstado(obra.estado)}</button>`;
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    document.getElementById('modalClose').addEventListener('click', () => {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    });
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderGaleria);
+
+    document.querySelectorAll('.pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFilter = pill.dataset.filter;
+        renderGaleria();
+      });
+    });
+
+    cargarCatalogo();
+  </script>
+</body>
+</html>
