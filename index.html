@@ -79,9 +79,13 @@
       color: var(--muted);
     }
 
-    /* Texto curatorial desplegable */
+    /* Botones desplegables del encabezado */
     .story-toggle-wrap {
       margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
     }
 
     .btn-story {
@@ -91,7 +95,7 @@
       background: var(--card-bg);
       color: var(--pine);
       border: 1px solid var(--gold);
-      padding: 0.5rem 1.1rem;
+      padding: 0.52rem 1.1rem;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.83rem;
@@ -101,7 +105,8 @@
       box-shadow: 0 4px 12px rgba(31, 36, 33, 0.04);
     }
 
-    .btn-story:hover {
+    .btn-story:hover,
+    .btn-story[aria-expanded="true"] {
       background: var(--pine);
       color: #fff;
       border-color: var(--pine);
@@ -115,8 +120,9 @@
       transform: rotate(180deg);
     }
 
+    /* Paneles desplegables (Historia y Trayectoria) */
     .curatorial-box {
-      max-width: 720px;
+      max-width: 820px;
       margin: 1.25rem auto 0;
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -168,6 +174,101 @@
       color: var(--muted);
       font-style: italic;
       text-align: right;
+    }
+
+    /* Galería de trayectoria artística */
+    .bio-header {
+      margin-bottom: 1rem;
+    }
+
+    .bio-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .bio-header span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .trajectory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @media (max-width: 680px) {
+      .trajectory-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0.75rem;
+        padding-bottom: 0.4rem;
+      }
+      .trajectory-item {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+      }
+    }
+
+    .trajectory-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .trajectory-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .trajectory-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .trajectory-caption {
+      padding: 0.65rem 0.75rem;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .trajectory-caption strong {
+      display: block;
+      color: var(--pine);
+      font-size: 0.8rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .milestones-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .milestones-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .milestone-dot {
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     /* Barra de búsqueda y filtros */
@@ -452,6 +553,11 @@
       box-shadow: 0 24px 60px rgba(0,0,0,0.3);
     }
 
+    .modal.modal-single {
+      grid-template-columns: 1fr;
+      max-width: 540px;
+    }
+
     @media (max-width: 680px) {
       .modal {
         grid-template-columns: 1fr;
@@ -547,8 +653,16 @@
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
       </button>
+
+      <button class="btn-story" id="bioToggleBtn" aria-expanded="false" aria-controls="trajectoryBox">
+        <span>Trayectoria de la artista</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
     </div>
 
+    <!-- Panel 1: Texto curatorial -->
     <div class="curatorial-box" id="curatorialBox">
       <span class="curatorial-label">Texto curatorial · Serie 1/16 a 16/16</span>
       <p>
@@ -561,6 +675,47 @@
         <em>Sueños de Navidad</em> no retrata una fecha, sino un estado del alma: ese instante en que volvemos a ser niños, creemos de nuevo y nos permitimos soñar despiertos. Una invitación a detenerse, mirar de cerca y dejarse envolver por la ternura de diciembre.
       </p>
       <div class="curatorial-sign">— Zafiro, 2026</div>
+    </div>
+
+    <!-- Panel 2: Trayectoria Artística -->
+    <div class="curatorial-box" id="trajectoryBox">
+      <span class="curatorial-label">Recorrido y Exposiciones Destacadas</span>
+      <div class="bio-header">
+        <h2>Zafiro (Eliana Lescano) · Artista Plástica</h2>
+        <span>Seleccionada en salones nacionales y exposiciones institucionales en Ecuador</span>
+      </div>
+
+      <div class="trajectory-grid">
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-01.jpg', 'Salón de Noviembre, Ambato', 'Presentación de obra seleccionada ante visitantes y curadores en sala.')">
+          <img src="img/trayectoria-01.jpg" alt="Zafiro en el Salón de Noviembre, Ambato" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>Salón de Noviembre, Ambato</strong>
+            Obra seleccionada en exposición
+          </div>
+        </div>
+
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-02.jpg', 'X Salón Nacional de Dibujo · CCE', 'Participación oficial y entrega de certificado en la Casa de la Cultura Ecuatoriana Núcleo de Chimborazo.')">
+          <img src="img/trayectoria-02.jpg" alt="Certificado X Salón Nacional de Dibujo CCE" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>X Salón Nacional de Dibujo</strong>
+            CCE Núcleo de Chimborazo
+          </div>
+        </div>
+
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-03.jpg', 'Ceremonia de Reconocimiento · CCE', 'Acto oficial de premiación y entrega de distinciones del Salón Nacional de Dibujo.')">
+          <img src="img/trayectoria-03.jpg" alt="Ceremonia de premiación Casa de la Cultura Ecuatoriana" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>Reconocimiento Institucional</strong>
+            Casa de la Cultura Ecuatoriana
+          </div>
+        </div>
+      </div>
+
+      <ul class="milestones-list">
+        <li><span class="milestone-dot">✦</span><span><strong>Salón de Noviembre de Ambato:</strong> Artista seleccionada en uno de los certámenes pictóricos más tradicionales del país.</span></li>
+        <li><span class="milestone-dot">✦</span><span><strong>X Salón Nacional de Dibujo (CCE):</strong> Obra seleccionada y certificada en la sala de exposiciones Oswaldo Muñoz Mariño (CCE Núcleo de Chimborazo).</span></li>
+        <li><span class="milestone-dot">✦</span><span><strong>Muestras Colectivas e Individuales:</strong> Participación continua en salones y espacios culturales a nivel nacional.</span></li>
+      </ul>
     </div>
   </header>
 
@@ -584,12 +739,12 @@
     <p style="margin-top: 0.35rem;">Acuarela sobre papel de algodón · Formato 10×15 cm</p>
   </footer>
 
-  <!-- Modal de Ficha Museográfica -->
+  <!-- Modal de Ficha Museográfica / Ampliación -->
   <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
+    <div class="modal" id="modalContainer">
       <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
       <div class="modal-img-wrap" id="modalImgWrap"></div>
-      <div class="modal-info">
+      <div class="modal-info" id="modalInfoPanel">
         <div>
           <span class="exhibition-badge" id="modalCollectionBadge">Colección: Sueños de Navidad 1/16</span>
           <h2 class="art-title" id="modalTitle" style="font-size: 1.75rem;">Papá Noel</h2>
@@ -609,14 +764,56 @@
     let obrasData = [];
     let currentFilter = 'todos';
 
-    // Desplegable del texto curatorial
+    // Desplegables mutuamente exclusivos para mantener el encabezado limpio
     const storyBtn = document.getElementById('storyToggleBtn');
     const curatorialBox = document.getElementById('curatorialBox');
+    const bioBtn = document.getElementById('bioToggleBtn');
+    const trajectoryBox = document.getElementById('trajectoryBox');
+
     storyBtn.addEventListener('click', () => {
-      const isOpen = curatorialBox.classList.toggle('open');
-      storyBtn.setAttribute('aria-expanded', isOpen);
-      storyBtn.querySelector('span').textContent = isOpen ? 'Ocultar historia' : 'Sobre la colección';
+      const willOpen = !curatorialBox.classList.contains('open');
+      curatorialBox.classList.toggle('open', willOpen);
+      storyBtn.setAttribute('aria-expanded', willOpen);
+      storyBtn.querySelector('span').textContent = willOpen ? 'Ocultar historia' : 'Sobre la colección';
+
+      if (willOpen) {
+        trajectoryBox.classList.remove('open');
+        bioBtn.setAttribute('aria-expanded', 'false');
+        bioBtn.querySelector('span').textContent = 'Trayectoria de la artista';
+      }
     });
+
+    bioBtn.addEventListener('click', () => {
+      const willOpen = !trajectoryBox.classList.contains('open');
+      trajectoryBox.classList.toggle('open', willOpen);
+      bioBtn.setAttribute('aria-expanded', willOpen);
+      bioBtn.querySelector('span').textContent = willOpen ? 'Ocultar trayectoria' : 'Trayectoria de la artista';
+
+      if (willOpen) {
+        curatorialBox.classList.remove('open');
+        storyBtn.setAttribute('aria-expanded', 'false');
+        storyBtn.querySelector('span').textContent = 'Sobre la colección';
+      }
+    });
+
+    function ampliarFotoTrayectoria(src, titulo, detalle) {
+      const container = document.getElementById('modalContainer');
+      container.classList.remove('modal-single');
+
+      document.getElementById('modalCollectionBadge').textContent = 'Trayectoria Artística · Zafiro';
+      document.getElementById('modalTitle').textContent = titulo;
+      document.getElementById('modalDesc').textContent = detalle;
+
+      document.getElementById('modalImgWrap').innerHTML = `<img src="${src}" alt="${titulo}" />`;
+      document.getElementById('modalPlaque').innerHTML = `
+        <p><strong>Artista:</strong> Zafiro (Eliana Lescano)</p>
+        <p><strong>Exposición actual:</strong> Sueños de Navidad (2026)</p>
+      `;
+      document.getElementById('modalDeliveryNote').style.display = 'none';
+      document.getElementById('modalAction').innerHTML = '';
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
 
     async function cargarCatalogo() {
       try {
@@ -739,7 +936,9 @@
         ${obra.precio ? `<p style="margin-top:0.4rem;color:var(--pine);"><strong>Valor:</strong> ${obra.precio}</p>` : ''}
       `;
 
-      document.getElementById('modalDeliveryNote').textContent = configData.nota_entrega;
+      const noteEl = document.getElementById('modalDeliveryNote');
+      noteEl.style.display = 'block';
+      noteEl.textContent = configData.nota_entrega;
 
       document.getElementById('modalAction').innerHTML = disponible
         ? `<a class="btn btn-wa" style="width:100%;padding:0.85rem;" href="${crearEnlaceWhatsApp(obra)}" target="_blank" rel="noopener">
