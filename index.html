@@ -215,9 +215,13 @@
 
     .collection-banner-img.expanded {
       max-width: 640px;
-      height: 270px;
+      width: auto;
+      height: auto;
+      max-height: 320px;
       object-fit: contain;
-      background: rgba(255, 255, 255, 0.65);
+      background: transparent;
+      border: none;
+      box-shadow: 0 10px 24px rgba(31, 36, 33, 0.08);
     }
 
     @media (min-width: 768px) {
@@ -225,7 +229,7 @@
         height: 155px;
       }
       .collection-banner-img.expanded {
-        height: 340px;
+        max-height: 360px;
       }
     }
 
@@ -970,7 +974,7 @@
           </div>
         </div>
 
-        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-03.jpg', 'Salón de Noviembre de Ambato (2023)', 'Participación en el Salón de Noviembre de Ambato con la obra "Ya te vas papá".')">
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-03.jpg', 'Salón de Noviembre de Ambato (2023)', 'Participación en el Salón de Noviembre de Ambato con la obra &quot;Ya te vas papá&quot;.')">
           <img src="img/trayectoria-03.jpg" alt="Ya te vas papá en el Salón de Noviembre de Ambato 2023" loading="lazy" />
           <div class="trajectory-caption">
             <strong>2023 · Salón de Noviembre</strong>
@@ -978,7 +982,7 @@
           </div>
         </div>
 
-        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-04.jpg', 'XLIII Salón de Noviembre (2024)', 'Participación en el XLIII Salón de Noviembre con la obra "Ecuador a la Deriva".')">
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-04.jpg', 'XLIII Salón de Noviembre (2024)', 'Participación en el XLIII Salón de Noviembre con la obra &quot;Ecuador a la Deriva&quot;.')">
           <img src="img/trayectoria-04.jpg" alt="Ecuador a la Deriva en el XLIII Salón de Noviembre 2024" loading="lazy" />
           <div class="trajectory-caption">
             <strong>2024 · XLIII Salón de Noviembre</strong>
