@@ -312,14 +312,16 @@
       background: var(--pine);
     }
 
-    /* Paneles desplegables unificados dentro del bloque del encabezado */
-    .header-panels {
-      max-width: 980px;
+    /* Ambos paneles desplegables fuera del carrusel */
+    .panels-section {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 0 1.25rem;
     }
 
     .curatorial-box {
-      margin-top: 1.15rem;
+      max-width: 980px;
+      margin: 1.15rem auto 0;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-top: 3px solid var(--gold);
@@ -915,90 +917,90 @@
         <button type="button" class="carousel-dot" data-dot="1" aria-label="Conjunto de la colección"></button>
       </div>
     </div>
-
-    <!-- Ambos paneles desplegables dentro del mismo bloque del encabezado -->
-    <div class="header-panels">
-      <div class="curatorial-box collection-story-body" id="collectionStoryBox">
-        <span class="curatorial-heading">Sueños de Navidad</span>
-        <p>
-          Hay noches de diciembre en que el aire se vuelve un susurro de luces y el mundo entero parece contener la respiración, esperando un milagro pequeño. De esa espera nacen estas acuarelas.
-        </p>
-        <p>
-          Aquí habita Papá Noel, guardián de la generosidad. Una galleta de jengibre, frágil y valiente, camina sobre el azúcar de los sueños; un reno surca el cielo con alegría recordando el camino entre las estrellas; un duende vigila los secretos del bosque, y un cascanueces, centinela de madera y fantasía, custodia el umbral de los cuentos. Junto a ellos, un pequeño bestiario de ternura se reúne a celebrar: un gato que ronronea secretos, un perro de mirada fiel, una nutria juguetona entre destellos, un pato festivo, un conejo de pasos suaves y un caballo que halla calma en la compañía. Un perezoso, viajero de tierras lejanas, abraza la noche con la serenidad de quien sabe esperar, mientras las tortugas, con su paso lento y sabio, recuerdan que la magia también llega sin prisa. Alrededor de todos ellos, guirnaldas de luz tiemblan como luciérnagas domesticadas, y los regalos, envueltos en silencio y cintas, guardan aquello que solo el corazón sabe nombrar.
-        </p>
-        <p>
-          <em>Sueños de Navidad</em> no retrata una fecha, sino un estado del alma: ese instante en que volvemos a ser niños, creemos de nuevo y nos permitimos soñar despiertos. Una invitación a detenerse, mirar de cerca y dejarse envolver por la ternura de diciembre.
-        </p>
-        <div class="curatorial-sign">— Zafiro, 2026</div>
-      </div>
-
-      <div class="curatorial-box" id="trajectoryBox">
-        <span class="curatorial-label">Recorrido y Exposiciones Destacadas</span>
-        <div class="bio-header">
-          <h2>Zafiro (Eliana Lescano) · Artista Plástica</h2>
-          <span>Seleccionada y premiada en salones y certámenes artísticos en Ambato y Ecuador</span>
-        </div>
-
-        <div class="trajectory-grid">
-          <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-01.jpg', 'XXXIII Salón de Noviembre (2014)', 'Cuadro seleccionado para exposición en el XXXIII Salón de Noviembre de Ambato.')">
-            <img src="img/trayectoria-01.jpg" alt="Obra seleccionada en el XXXIII Salón de Noviembre 2014" loading="lazy" />
-            <div class="trajectory-caption">
-              <strong>2014 · XXXIII Salón de Noviembre</strong>
-              Cuadro seleccionado para exposición
-            </div>
-          </div>
-
-          <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-02.jpg', 'La Parca Cibernética (2018)', 'Pintada en 2018; ganadora del segundo lugar en el concurso de dibujo y pintura organizado por el Centro Cultural de la Universidad Técnica de Ambato.')">
-            <img src="img/trayectoria-02.jpg" alt="La Parca Cibernética 2018 - Centro Cultural UTA" loading="lazy" />
-            <div class="trajectory-caption">
-              <strong>2018 · Centro Cultural UTA</strong>
-              "La Parca Cibernética" · 2.º lugar
-            </div>
-          </div>
-
-          <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-03.jpg', 'Salón de Noviembre de Ambato (2023)', 'Participación en el Salón de Noviembre de Ambato con la obra &quot;Ya te vas papá&quot;.')">
-            <img src="img/trayectoria-03.jpg" alt="Ya te vas papá en el Salón de Noviembre de Ambato 2023" loading="lazy" />
-            <div class="trajectory-caption">
-              <strong>2023 · Salón de Noviembre</strong>
-              "Ya te vas papá" · Ambato
-            </div>
-          </div>
-
-          <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-04.jpg', 'XLIII Salón de Noviembre (2024)', 'Participación en el XLIII Salón de Noviembre con la obra &quot;Ecuador a la Deriva&quot;.')">
-            <img src="img/trayectoria-04.jpg" alt="Ecuador a la Deriva en el XLIII Salón de Noviembre 2024" loading="lazy" />
-            <div class="trajectory-caption">
-              <strong>2024 · XLIII Salón de Noviembre</strong>
-              "Ecuador a la Deriva"
-            </div>
-          </div>
-
-          <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-05.jpg', 'X Salón Nacional de Dibujo · CCE (2026)', 'Participación oficial y certificado en el Décimo Salón Nacional de Dibujo, Casa de la Cultura Ecuatoriana Núcleo de Chimborazo (2026).')">
-            <img src="img/trayectoria-05.jpg" alt="Certificado X Salón Nacional de Dibujo CCE 2026" loading="lazy" />
-            <div class="trajectory-caption">
-              <strong>2026 · X Salón Nacional de Dibujo</strong>
-              CCE Núcleo de Chimborazo
-            </div>
-          </div>
-
-          <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-06.jpg', 'Ceremonia X Salón Nacional de Dibujo (2026)', 'Acto oficial de reconocimiento y clausura en la Casa de la Cultura Ecuatoriana Núcleo de Chimborazo.')">
-            <img src="img/trayectoria-06.jpg" alt="Ceremonia de premiación Casa de la Cultura Ecuatoriana 2026" loading="lazy" />
-            <div class="trajectory-caption">
-              <strong>2026 · Reconocimiento CCE</strong>
-              Casa de la Cultura Ecuatoriana
-            </div>
-          </div>
-        </div>
-
-        <ul class="milestones-list">
-          <li><span class="milestone-dot">✦</span><span><strong>2014 · XXXIII Salón de Noviembre:</strong> Cuadro seleccionado para exposición en sala.</span></li>
-          <li><span class="milestone-dot">✦</span><span><strong>2018 · Centro Cultural UTA:</strong> <em>"La Parca Cibernética"</em>, ganadora del segundo lugar en el concurso de dibujo y pintura organizado por el Centro Cultural de la Universidad Técnica de Ambato.</span></li>
-          <li><span class="milestone-dot">✦</span><span><strong>2023 · Salón de Noviembre de Ambato:</strong> Participación con la obra <em>"Ya te vas papá"</em>.</span></li>
-          <li><span class="milestone-dot">✦</span><span><strong>2024 · XLIII Salón de Noviembre:</strong> Participación con la obra <em>"Ecuador a la Deriva"</em>.</span></li>
-          <li><span class="milestone-dot">✦</span><span><strong>2026 · X Salón Nacional de Dibujo (CCE):</strong> Obra seleccionada y certificada en la sala de exposiciones Oswaldo Muñoz Mariño de la Casa de la Cultura Ecuatoriana Núcleo de Chimborazo.</span></li>
-        </ul>
-      </div>
-    </div>
   </header>
+
+  <!-- Ambos paneles desplegables fuera del carrusel -->
+  <section class="panels-section">
+    <div class="curatorial-box collection-story-body" id="collectionStoryBox">
+      <span class="curatorial-heading">Sueños de Navidad</span>
+      <p>
+        Hay noches de diciembre en que el aire se vuelve un susurro de luces y el mundo entero parece contener la respiración, esperando un milagro pequeño. De esa espera nacen estas acuarelas.
+      </p>
+      <p>
+        Aquí habita Papá Noel, guardián de la generosidad. Una galleta de jengibre, frágil y valiente, camina sobre el azúcar de los sueños; un reno surca el cielo con alegría recordando el camino entre las estrellas; un duende vigila los secretos del bosque, y un cascanueces, centinela de madera y fantasía, custodia el umbral de los cuentos. Junto a ellos, un pequeño bestiario de ternura se reúne a celebrar: un gato que ronronea secretos, un perro de mirada fiel, una nutria juguetona entre destellos, un pato festivo, un conejo de pasos suaves y un caballo que halla calma en la compañía. Un perezoso, viajero de tierras lejanas, abraza la noche con la serenidad de quien sabe esperar, mientras las tortugas, con su paso lento y sabio, recuerdan que la magia también llega sin prisa. Alrededor de todos ellos, guirnaldas de luz tiemblan como luciérnagas domesticadas, y los regalos, envueltos en silencio y cintas, guardan aquello que solo el corazón sabe nombrar.
+      </p>
+      <p>
+        <em>Sueños de Navidad</em> no retrata una fecha, sino un estado del alma: ese instante en que volvemos a ser niños, creemos de nuevo y nos permitimos soñar despiertos. Una invitación a detenerse, mirar de cerca y dejarse envolver por la ternura de diciembre.
+      </p>
+      <div class="curatorial-sign">— Zafiro, 2026</div>
+    </div>
+
+    <div class="curatorial-box" id="trajectoryBox">
+      <span class="curatorial-label">Recorrido y Exposiciones Destacadas</span>
+      <div class="bio-header">
+        <h2>Zafiro (Eliana Lescano) · Artista Plástica</h2>
+        <span>Seleccionada y premiada en salones y certámenes artísticos en Ambato y Ecuador</span>
+      </div>
+
+      <div class="trajectory-grid">
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-01.jpg', 'XXXIII Salón de Noviembre (2014)', 'Cuadro seleccionado para exposición en el XXXIII Salón de Noviembre de Ambato.')">
+          <img src="img/trayectoria-01.jpg" alt="Obra seleccionada en el XXXIII Salón de Noviembre 2014" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>2014 · XXXIII Salón de Noviembre</strong>
+            Cuadro seleccionado para exposición
+          </div>
+        </div>
+
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-02.jpg', 'La Parca Cibernética (2018)', 'Pintada en 2018; ganadora del segundo lugar en el concurso de dibujo y pintura organizado por el Centro Cultural de la Universidad Técnica de Ambato.')">
+          <img src="img/trayectoria-02.jpg" alt="La Parca Cibernética 2018 - Centro Cultural UTA" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>2018 · Centro Cultural UTA</strong>
+            "La Parca Cibernética" · 2.º lugar
+          </div>
+        </div>
+
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-03.jpg', 'Salón de Noviembre de Ambato (2023)', 'Participación en el Salón de Noviembre de Ambato con la obra &quot;Ya te vas papá&quot;.')">
+          <img src="img/trayectoria-03.jpg" alt="Ya te vas papá en el Salón de Noviembre de Ambato 2023" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>2023 · Salón de Noviembre</strong>
+            "Ya te vas papá" · Ambato
+          </div>
+        </div>
+
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-04.jpg', 'XLIII Salón de Noviembre (2024)', 'Participación en el XLIII Salón de Noviembre con la obra &quot;Ecuador a la Deriva&quot;.')">
+          <img src="img/trayectoria-04.jpg" alt="Ecuador a la Deriva en el XLIII Salón de Noviembre 2024" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>2024 · XLIII Salón de Noviembre</strong>
+            "Ecuador a la Deriva"
+          </div>
+        </div>
+
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-05.jpg', 'X Salón Nacional de Dibujo · CCE (2026)', 'Participación oficial y certificado en el Décimo Salón Nacional de Dibujo, Casa de la Cultura Ecuatoriana Núcleo de Chimborazo (2026).')">
+          <img src="img/trayectoria-05.jpg" alt="Certificado X Salón Nacional de Dibujo CCE 2026" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>2026 · X Salón Nacional de Dibujo</strong>
+            CCE Núcleo de Chimborazo
+          </div>
+        </div>
+
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-06.jpg', 'Ceremonia X Salón Nacional de Dibujo (2026)', 'Acto oficial de reconocimiento y clausura en la Casa de la Cultura Ecuatoriana Núcleo de Chimborazo.')">
+          <img src="img/trayectoria-06.jpg" alt="Ceremonia de premiación Casa de la Cultura Ecuatoriana 2026" loading="lazy" />
+          <div class="trajectory-caption">
+            <strong>2026 · Reconocimiento CCE</strong>
+            Casa de la Cultura Ecuatoriana
+          </div>
+        </div>
+      </div>
+
+      <ul class="milestones-list">
+        <li><span class="milestone-dot">✦</span><span><strong>2014 · XXXIII Salón de Noviembre:</strong> Cuadro seleccionado para exposición en sala.</span></li>
+        <li><span class="milestone-dot">✦</span><span><strong>2018 · Centro Cultural UTA:</strong> <em>"La Parca Cibernética"</em>, ganadora del segundo lugar en el concurso de dibujo y pintura organizado por el Centro Cultural de la Universidad Técnica de Ambato.</span></li>
+        <li><span class="milestone-dot">✦</span><span><strong>2023 · Salón de Noviembre de Ambato:</strong> Participación con la obra <em>"Ya te vas papá"</em>.</span></li>
+        <li><span class="milestone-dot">✦</span><span><strong>2024 · XLIII Salón de Noviembre:</strong> Participación con la obra <em>"Ecuador a la Deriva"</em>.</span></li>
+        <li><span class="milestone-dot">✦</span><span><strong>2026 · X Salón Nacional de Dibujo (CCE):</strong> Obra seleccionada y certificada en la sala de exposiciones Oswaldo Muñoz Mariño de la Casa de la Cultura Ecuatoriana Núcleo de Chimborazo.</span></li>
+      </ul>
+    </div>
+  </section>
 
   <div class="controls">
     <div class="search-box">
@@ -1070,11 +1072,11 @@
       });
     });
 
-    // Desplegable de Trayectoria dentro del bloque del encabezado
+    // Desplegable de Trayectoria fuera del carrusel
     const bioBtn = document.getElementById('bioToggleBtn');
     const trajectoryBox = document.getElementById('trajectoryBox');
 
-    // Desplegable "Sobre la colección" dentro del bloque del encabezado
+    // Desplegable "Sobre la colección" fuera del carrusel
     const inlineStoryBtn = document.getElementById('inlineStoryBtn');
     const collectionStoryBox = document.getElementById('collectionStoryBox');
     const collectionBannerImg = document.getElementById('collectionBannerImg');
