@@ -284,6 +284,7 @@
 
     .search-box {
       flex: 1 1 240px;
+      width: 100%;
     }
 
     .search-box input {
@@ -307,6 +308,13 @@
       display: flex;
       gap: 0.45rem;
       flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 681px) {
+      .filter-pills {
+        width: auto;
+      }
     }
 
     .pill {
@@ -315,10 +323,25 @@
       color: var(--muted);
       padding: 0.48rem 0.9rem;
       border-radius: 999px;
+      font-family: inherit;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      .filter-pills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+      }
+      .pill {
+        padding: 0.46rem 0.35rem;
+        font-size: 0.75rem;
+        text-align: center;
+      }
     }
 
     .pill.active, .pill:hover {
@@ -852,7 +875,7 @@
     <div class="filter-pills">
       <button class="pill active" data-filter="todos">Todas (16)</button>
       <button class="pill" data-filter="disponible">Disponibles</button>
-      <button class="pill" data-filter="reservado">Reservadas / Vendidas</button>
+      <button class="pill" data-filter="reservado">Reservadas</button>
     </div>
   </div>
 
