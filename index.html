@@ -119,7 +119,7 @@
       transform: rotate(180deg);
     }
 
-    /* Paneles desplegables (Trayectoria e Historia) */
+    /* Panel desplegable (Trayectoria) */
     .curatorial-box {
       max-width: 980px;
       margin: 1.15rem auto 0;
@@ -327,7 +327,7 @@
       border-color: var(--pine);
     }
 
-    /* Tarjeta unificada: Foto general + Sobre la colección */
+    /* Tarjeta unificada: Foto general + Extracto + Sobre la colección */
     .collection-banner-wrap {
       max-width: 1120px;
       margin: 1.15rem auto 0;
@@ -359,28 +359,36 @@
     }
 
     .collection-banner-bar {
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
       background: var(--card-bg);
       border-top: 1px solid var(--border);
     }
 
-    .collection-banner-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--ink);
+    .collection-banner-info {
+      flex: 1 1 280px;
     }
 
-    .collection-banner-sub {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 400;
+    .collection-banner-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.22rem;
+    }
+
+    .collection-banner-excerpt {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.38;
       color: var(--muted);
-      margin-top: 0.1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .banner-actions {
@@ -757,8 +765,7 @@
     <h1 id="header-coleccion">Sueños de Navidad</h1>
     <p class="artist-line">Obras originales por <span id="header-artista">Zafiro</span></p>
     <p class="header-meta">
-      Serie de 16 acuarelas originales sobre papel de algodón (10×15 cm, enmarcadas).
-      Selecciona la pieza que viste en sala para reservarla o consultar directamente con la artista.
+      Selecciona la pieza que viste en sala para reservarla o consultarla directamente por WhatsApp.
     </p>
 
     <div class="story-toggle-wrap">
@@ -849,7 +856,7 @@
     </div>
   </div>
 
-  <!-- Tarjeta unificada: Foto general + Sobre la colección -->
+  <!-- Tarjeta unificada: Foto general + Extracto + Sobre la colección -->
   <section class="collection-banner-wrap" id="collectionBannerWrap">
     <div class="collection-banner">
       <img
@@ -860,9 +867,11 @@
         onerror="this.style.display='none';"
       />
       <div class="collection-banner-bar">
-        <div class="collection-banner-title">
-          Conjunto de la colección en exposición
-          <span class="collection-banner-sub">16 piezas originales enmarcadas · Acuarela sobre papel de algodón (10×15 cm)</span>
+        <div class="collection-banner-info">
+          <div class="collection-banner-title">Conjunto de la colección en exposición</div>
+          <p class="collection-banner-excerpt">
+            Hay noches de diciembre en que el aire se vuelve un susurro de luces y el mundo entero parece contener la respiración, esperando un milagro pequeño.
+          </p>
         </div>
         <div class="banner-actions">
           <button type="button" class="btn-banner-outline" id="inlineStoryBtn" aria-expanded="false" aria-controls="inlineCuratorial">
