@@ -329,6 +329,84 @@
       border-color: var(--pine);
     }
 
+    /* Tarjeta panorámica de presentación de la colección */
+    .collection-banner-wrap {
+      max-width: 1120px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .collection-banner {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .collection-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(31, 36, 33, 0.09);
+    }
+
+    .collection-banner-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background: #efeae1;
+    }
+
+    @media (min-width: 768px) {
+      .collection-banner-img {
+        height: 290px;
+      }
+    }
+
+    .collection-banner-bar {
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .collection-banner-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .collection-banner-sub {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .btn-banner {
+      flex: 0 0 auto;
+      background: var(--pine);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-banner:hover {
+      background: #1a3026;
+    }
+
     /* Cuadrícula de obras */
     main {
       max-width: 1120px;
@@ -681,10 +759,10 @@
       </div>
 
       <div class="trajectory-grid">
-        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-01.jpg', 'Salón de Noviembre (2014)', 'Cuadro seleccionado para exposición en el Salón de Noviembre de Ambato.')">
-          <img src="img/trayectoria-01.jpg" alt="Obra seleccionada en el Salón de Noviembre 2014" loading="lazy" />
+        <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-01.jpg', 'XXXIII Salón de Noviembre (2014)', 'Cuadro seleccionado para exposición en el XXXIII Salón de Noviembre de Ambato.')">
+          <img src="img/trayectoria-01.jpg" alt="Obra seleccionada en el XXXIII Salón de Noviembre 2014" loading="lazy" />
           <div class="trajectory-caption">
-            <strong>2014 · XXXIII Salón de Noviembre · Ambato </strong>
+            <strong>2014 · XXXIII Salón de Noviembre</strong>
             Cuadro seleccionado para exposición
           </div>
         </div>
@@ -692,32 +770,32 @@
         <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-02.jpg', 'La Parca Cibernética (2018)', 'Pintada en 2018; ganadora del segundo lugar en el concurso de dibujo y pintura organizado por el Centro Cultural de la Universidad Técnica de Ambato.')">
           <img src="img/trayectoria-02.jpg" alt="La Parca Cibernética 2018 - Centro Cultural UTA" loading="lazy" />
           <div class="trajectory-caption">
-            <strong>2018 · Centro Cultural UTA · Ambato </strong>
-            "La Parca Cibernética" · Ganador del 2.º lugar
+            <strong>2018 · Centro Cultural UTA</strong>
+            "La Parca Cibernética" · 2.º lugar
           </div>
         </div>
 
         <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-03.jpg', 'Salón de Noviembre de Ambato (2023)', 'Participación en el Salón de Noviembre de Ambato con la obra "Ya te vas papá".')">
           <img src="img/trayectoria-03.jpg" alt="Ya te vas papá en el Salón de Noviembre de Ambato 2023" loading="lazy" />
           <div class="trajectory-caption">
-            <strong>2023 · XLII Salón de Noviembre · Ambato </strong>
-            "Ya te vas papá" Cuadro seleccionado para exposición
+            <strong>2023 · Salón de Noviembre</strong>
+            "Ya te vas papá" · Ambato
           </div>
         </div>
 
         <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-04.jpg', 'XLIII Salón de Noviembre (2024)', 'Participación en el XLIII Salón de Noviembre con la obra "Ecuador a la Deriva".')">
           <img src="img/trayectoria-04.jpg" alt="Ecuador a la Deriva en el XLIII Salón de Noviembre 2024" loading="lazy" />
           <div class="trajectory-caption">
-            <strong>2024 · XLIII Salón de Noviembre · Ambato </strong>
-            "Ecuador a la Deriva" Cuadro seleccionado para exposición
+            <strong>2024 · XLIII Salón de Noviembre</strong>
+            "Ecuador a la Deriva"
           </div>
         </div>
 
         <div class="trajectory-item" onclick="ampliarFotoTrayectoria('img/trayectoria-05.jpg', 'X Salón Nacional de Dibujo · CCE (2026)', 'Participación oficial y certificado en el Décimo Salón Nacional de Dibujo, Casa de la Cultura Ecuatoriana Núcleo de Chimborazo (2026).')">
           <img src="img/trayectoria-05.jpg" alt="Certificado X Salón Nacional de Dibujo CCE 2026" loading="lazy" />
           <div class="trajectory-caption">
-            <strong>2026 · X Salón Nacional de Dibujo · CCE Núcleo de Chimborazo</strong>
-             "Crudo" Cuadro seleccionado para exposición
+            <strong>2026 · X Salón Nacional de Dibujo</strong>
+            CCE Núcleo de Chimborazo
           </div>
         </div>
 
@@ -731,7 +809,7 @@
       </div>
 
       <ul class="milestones-list">
-        <li><span class="milestone-dot">✦</span><span><strong>2014 · Salón de Noviembre:</strong> Cuadro seleccionado para exposición en sala.</span></li>
+        <li><span class="milestone-dot">✦</span><span><strong>2014 · XXXIII Salón de Noviembre:</strong> Cuadro seleccionado para exposición en sala.</span></li>
         <li><span class="milestone-dot">✦</span><span><strong>2018 · Centro Cultural UTA:</strong> <em>"La Parca Cibernética"</em>, ganadora del segundo lugar en el concurso de dibujo y pintura organizado por el Centro Cultural de la Universidad Técnica de Ambato.</span></li>
         <li><span class="milestone-dot">✦</span><span><strong>2023 · Salón de Noviembre de Ambato:</strong> Participación con la obra <em>"Ya te vas papá"</em>.</span></li>
         <li><span class="milestone-dot">✦</span><span><strong>2024 · XLIII Salón de Noviembre:</strong> Participación con la obra <em>"Ecuador a la Deriva"</em>.</span></li>
@@ -750,6 +828,25 @@
       <button class="pill" data-filter="reservado">Reservadas / Vendidas</button>
     </div>
   </div>
+
+  <!-- Presentación panorámica de la colección disponible -->
+  <section class="collection-banner-wrap" id="collectionBannerWrap">
+    <div class="collection-banner" onclick="ampliarConjuntoColeccion()">
+      <img
+        src="img/general.jpg"
+        alt="Conjunto de acuarelas enmarcadas de la colección Sueños de Navidad"
+        class="collection-banner-img"
+        onerror="document.getElementById('collectionBannerWrap').style.display='none';"
+      />
+      <div class="collection-banner-bar">
+        <div class="collection-banner-title">
+          Conjunto de la colección en exposición
+          <span class="collection-banner-sub">16 piezas originales enmarcadas · Acuarela sobre papel de algodón (10×15 cm)</span>
+        </div>
+        <button type="button" class="btn-banner">Ver conjunto</button>
+      </div>
+    </div>
+  </section>
 
   <main>
     <div class="grid" id="galleryGrid"></div>
@@ -816,6 +913,31 @@
         storyBtn.querySelector('span').textContent = 'Sobre la colección';
       }
     });
+
+    function ampliarConjuntoColeccion() {
+      document.getElementById('modalCollectionBadge').textContent = 'Vista General · Serie 1/16 a 16/16';
+      document.getElementById('modalTitle').textContent = 'Sueños de Navidad — Conjunto en Exposición';
+      document.getElementById('modalDesc').textContent = 'Presentación general de la serie de acuarelas originales enmarcadas disponibles para reserva o adquisición.';
+
+      document.getElementById('modalImgWrap').innerHTML = `<img src="img/general.jpg" alt="Conjunto de la colección Sueños de Navidad" />`;
+      document.getElementById('modalPlaque').innerHTML = `
+        <p><strong>Colección:</strong> ${configData.coleccion || 'Sueños de Navidad'} (16 obras)</p>
+        <p><strong>Artista:</strong> ${configData.artista || 'Zafiro'}</p>
+        <p><strong>Técnica:</strong> ${configData.tecnica || 'Acuarela'} · ${configData.soporte || 'Papel de algodón'}</p>
+        <p><strong>Formato individual:</strong> ${configData.dimensiones || '10×15 cm (enmarcadas)'}</p>
+      `;
+
+      const noteEl = document.getElementById('modalDeliveryNote');
+      if (configData.nota_entrega) {
+        noteEl.style.display = 'block';
+        noteEl.textContent = configData.nota_entrega;
+      } else {
+        noteEl.style.display = 'none';
+      }
+
+      document.getElementById('modalAction').innerHTML = '';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
 
     function ampliarFotoTrayectoria(src, titulo, detalle) {
       document.getElementById('modalCollectionBadge').textContent = 'Trayectoria Artística · Zafiro';
