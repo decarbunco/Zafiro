@@ -54,7 +54,7 @@
 
     .carousel-arrow {
       position: absolute;
-      top: 50%;
+      top: 122px;
       transform: translateY(-50%);
       width: 34px;
       height: 34px;
@@ -69,6 +69,12 @@
       cursor: pointer;
       z-index: 12;
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .carousel-arrow {
+        top: 138px;
+      }
     }
 
     .carousel-arrow:hover {
@@ -91,9 +97,9 @@
     .hero-slide {
       display: none;
       text-align: center;
-      min-height: 245px;
+      min-height: 235px;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     .hero-slide.active {
@@ -103,7 +109,7 @@
 
     @media (min-width: 768px) {
       .hero-slide {
-        min-height: 285px;
+        min-height: 265px;
       }
     }
 
@@ -196,7 +202,7 @@
     .collection-banner-img {
       width: 100%;
       max-width: 440px;
-      height: 122px;
+      height: 118px;
       margin: 0 auto;
       object-fit: cover;
       object-position: center;
@@ -209,27 +215,27 @@
 
     .collection-banner-img.expanded {
       max-width: 640px;
-      height: 290px;
+      height: 270px;
       object-fit: contain;
       background: rgba(255, 255, 255, 0.65);
     }
 
     @media (min-width: 768px) {
       .collection-banner-img {
-        height: 165px;
+        height: 155px;
       }
       .collection-banner-img.expanded {
-        height: 360px;
+        height: 340px;
       }
     }
 
     .collection-banner-bar {
-      padding: 0.65rem 0 0.1rem;
+      padding: 0.6rem 0 0.1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .collection-banner-info {
@@ -239,22 +245,16 @@
 
     .collection-banner-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.15;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
 
-    .collection-banner-excerpt {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.96rem;
-      line-height: 1.32;
+    .collection-banner-subtitle {
+      font-size: 0.82rem;
       color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .banner-actions {
@@ -287,8 +287,8 @@
 
     .inline-curatorial {
       display: none;
-      margin-top: 0.9rem;
-      padding: 1.15rem 1.25rem;
+      margin-top: 0.85rem;
+      padding: 1.1rem 1.2rem;
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -302,20 +302,20 @@
 
     .curatorial-heading {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 700;
       color: var(--pine);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
       display: block;
       text-align: center;
     }
 
     .inline-curatorial p {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.08rem;
-      line-height: 1.6;
+      font-size: 1.06rem;
+      line-height: 1.58;
       color: var(--ink);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .inline-curatorial p:last-of-type {
@@ -323,8 +323,8 @@
     }
 
     .curatorial-sign {
-      margin-top: 0.85rem;
-      padding-top: 0.65rem;
+      margin-top: 0.8rem;
+      padding-top: 0.6rem;
       border-top: 1px solid var(--border);
       font-size: 0.82rem;
       color: var(--muted);
@@ -355,10 +355,16 @@
       background: var(--pine);
     }
 
-    /* Panel desplegable (Trayectoria) */
+    /* Panel desplegable (Trayectoria) fuera del carrusel */
+    .trajectory-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
     .curatorial-box {
       max-width: 980px;
-      margin: 1.1rem auto 0;
+      margin: 1.15rem auto 0;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-top: 3px solid var(--gold);
@@ -906,9 +912,7 @@
           <div class="collection-banner-bar">
             <div class="collection-banner-info">
               <div class="collection-banner-title">Conjunto en exposición</div>
-              <p class="collection-banner-excerpt">
-                Hay noches de diciembre en que el aire se vuelve un susurro de luces y el mundo entero parece contener la respiración, esperando un milagro pequeño.
-              </p>
+              <p class="collection-banner-subtitle">16 acuarelas originales sobre papel de algodón (10×15 cm)</p>
             </div>
             <div class="banner-actions">
               <button type="button" class="btn-banner-outline" id="inlineStoryBtn" aria-expanded="false" aria-controls="inlineCuratorial">
@@ -938,8 +942,10 @@
         <button type="button" class="carousel-dot" data-dot="1" aria-label="Conjunto de la colección"></button>
       </div>
     </div>
+  </header>
 
-    <!-- Panel de Trayectoria Artística -->
+  <!-- Panel de Trayectoria Artística fuera del carrusel -->
+  <section class="trajectory-section">
     <div class="curatorial-box" id="trajectoryBox">
       <span class="curatorial-label">Recorrido y Exposiciones Destacadas</span>
       <div class="bio-header">
@@ -1005,7 +1011,7 @@
         <li><span class="milestone-dot">✦</span><span><strong>2026 · X Salón Nacional de Dibujo (CCE):</strong> Obra seleccionada y certificada en la sala de exposiciones Oswaldo Muñoz Mariño de la Casa de la Cultura Ecuatoriana Núcleo de Chimborazo.</span></li>
       </ul>
     </div>
-  </header>
+  </section>
 
   <div class="controls">
     <div class="search-box">
@@ -1077,7 +1083,7 @@
       });
     });
 
-    // Desplegable de Trayectoria en encabezado
+    // Desplegable de Trayectoria fuera del carrusel
     const bioBtn = document.getElementById('bioToggleBtn');
     const trajectoryBox = document.getElementById('trajectoryBox');
 
@@ -1085,7 +1091,6 @@
       const willOpen = !trajectoryBox.classList.contains('open');
       trajectoryBox.classList.toggle('open', willOpen);
       bioBtn.setAttribute('aria-expanded', willOpen);
-      bioBtn.querySelector('span').textContent = willOpen ? 'Ocultar trayectoria' : 'Trayectoria de la artista';
     });
 
     // Desplegable "Sobre la colección" + expansión de la foto general
@@ -1098,7 +1103,6 @@
       inlineCuratorial.classList.toggle('open', willOpen);
       collectionBannerImg.classList.toggle('expanded', willOpen);
       inlineStoryBtn.setAttribute('aria-expanded', willOpen);
-      inlineStoryBtn.textContent = willOpen ? 'Ocultar historia' : 'Sobre la colección';
     });
 
     function ampliarFotoTrayectoria(src, titulo, detalle) {
